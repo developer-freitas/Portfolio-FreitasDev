@@ -3,19 +3,19 @@ const projetos = [
     nome: "Delta Bank",
     desc: "API bancária em Go com PostgreSQL: contas, transferências e transações ACID, Clean Architecture e autenticação. A parte do sistema que não pode quebrar.",
     stack: "Go · PostgreSQL · Docker",
-    link: "https://github.com/developer-freitas",
+    link: "https://github.com/developer-freitas/Delta-Bank-Backend-In-Golang",
   },
   {
     nome: "TALON",
     desc: "Rastreamento em tempo real com telemetria IoT e dashboard: dado chegando, sendo gravado e aparecendo na tela sem atrasar.",
     stack: "TypeScript · ESP32 · Tempo real",
-    link: "https://github.com/developer-freitas",
+    link: "https://github.com/developer-freitas/TALON",
   },
   {
     nome: "Armaggedon",
     desc: "Sistema com API, banco de dados e painel de acompanhamento, construído de ponta a ponta e publicado.",
     stack: "Backend · API REST · Banco de dados",
-    link: "https://github.com/developer-freitas",
+    link: "https://github.com/developer-freitas/Armaggedon",
   },
   {
     nome: "Modo Foco",
@@ -61,6 +61,7 @@ export default function Home() {
           <a href="https://github.com/developer-freitas" style={botao}>GitHub</a>
           <a href="https://linkedin.com/in/dev-freitas" style={botao}>LinkedIn</a>
           <a href="mailto:freitascontactdev@gmail.com" style={botao}>E-mail</a>
+          <a href="/curriculo.pdf" style={botao}>Baixar currículo</a>
         </div>
 
         <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(170px,1fr))",
