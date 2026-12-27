@@ -184,11 +184,11 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           id: 'armaggedon',
           name: 'Armaggedon',
-          stack: 'Backend · API REST · Banco de dados',
+          stack: 'Arduino · Robótica · OBR 2026',
           description:
-            'Sistema com API, banco de dados e painel, de ponta a ponta e publicado.',
+            'Robô seguidor de linha autônomo da OBR 2026, premiado em Inovação na etapa do Amazonas: sensores infravermelhos e de cor decidindo curva, obstáculo e rampa em tempo real, sem confiar em leitura isolada.',
           href: 'https://github.com/developer-freitas/Armaggedon',
-          diagramLabel: 'Diagrama conceitual conectando painel, API REST e banco de dados',
+          diagramLabel: 'Diagrama conceitual conectando sensores, Arduino Mega e motores',
         },
         {
           id: 'modo-foco',
@@ -350,11 +350,11 @@ export const CONTENT: Record<Locale, SiteContent> = {
         {
           id: 'armaggedon',
           name: 'Armaggedon',
-          stack: 'Backend · REST API · Database',
+          stack: 'Arduino · Robotics · OBR 2026',
           description:
-            'System with an API, database and dashboard, built end-to-end and deployed.',
+            'Autonomous line-follower robot from OBR 2026, Innovation award winner at the Amazonas stage: infrared and color sensors deciding curves, obstacles and ramps in real time, never trusting a single reading.',
           href: 'https://github.com/developer-freitas/Armaggedon',
-          diagramLabel: 'Conceptual diagram linking dashboard, REST API and database',
+          diagramLabel: 'Conceptual diagram linking sensors, Arduino Mega and motors',
         },
         {
           id: 'modo-foco',

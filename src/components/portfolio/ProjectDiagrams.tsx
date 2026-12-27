@@ -318,7 +318,7 @@ function ArmaggedonDiagram() {
         style={{ transitionDelay: '800ms' }}
       />
 
-      {/* Panel Node */}
+      {/* Sensors Node */}
       <rect
         pathLength={1}
         x="34"
@@ -329,12 +329,13 @@ function ArmaggedonDiagram() {
         className="diagram-stroke fill-[#0a0a12] stroke-white/15 group-hover:stroke-white/30"
         strokeWidth="1.25"
       />
-      <line pathLength={1} x1="46" y1="47" x2="96" y2="47" className="diagram-stroke stroke-white/15" style={{ transitionDelay: '200ms' }} strokeWidth="1" />
-      <rect pathLength={1} x="46" y="55" width="22" height="18" rx="3" className="diagram-stroke fill-white/[0.06] stroke-white/15" style={{ transitionDelay: '260ms' }} strokeWidth="1" />
-      <line pathLength={1} x1="74" y1="59" x2="96" y2="59" className="diagram-stroke stroke-white/35" style={{ transitionDelay: '300ms' }} strokeWidth="1.75" strokeLinecap="round" />
-      <line pathLength={1} x1="74" y1="68" x2="90" y2="68" className="diagram-stroke stroke-white/20" style={{ transitionDelay: '360ms' }} strokeWidth="1.75" strokeLinecap="round" />
+      <circle pathLength={1} cx="56" cy="52" r="6" className="diagram-stroke fill-white/[0.06] stroke-white/35" style={{ transitionDelay: '220ms' }} strokeWidth="1.1" />
+      <circle pathLength={1} cx="56" cy="52" r="2" className="diagram-fade fill-[#e879f9]/85" style={{ transitionDelay: '480ms' }} />
+      <circle pathLength={1} cx="86" cy="52" r="6" className="diagram-stroke fill-white/[0.06] stroke-white/35" style={{ transitionDelay: '280ms' }} strokeWidth="1.1" />
+      <circle pathLength={1} cx="86" cy="52" r="2" className="diagram-fade fill-[#e879f9]/85" style={{ transitionDelay: '540ms' }} />
+      <line pathLength={1} x1="46" y1="72" x2="96" y2="72" className="diagram-stroke stroke-white/25" style={{ transitionDelay: '340ms' }} strokeWidth="1.75" strokeLinecap="round" />
 
-      {/* REST API Node */}
+      {/* Arduino Mega Node */}
       <rect
         pathLength={1}
         x="142"
@@ -353,36 +354,26 @@ function ArmaggedonDiagram() {
         className="diagram-fade fill-[#f4f4f8] font-mono text-[10px] tracking-[0.14em]"
         style={{ transitionDelay: '640ms' }}
       >
-        REST
+        MEGA
       </text>
 
-      {/* Database Cylinder Stack */}
-      <g>
-        <path
-          pathLength={1}
-          d="M254 42 V78 C254 83.5 270.1 88 290 88 C309.9 88 326 83.5 326 78 V42"
-          className="diagram-stroke fill-[#0a0a12] stroke-white/20 group-hover:stroke-[#c026d3]/65"
-          style={{ transitionDelay: '460ms' }}
-          strokeWidth="1.25"
-        />
-        <path
-          pathLength={1}
-          d="M254 60 C254 65.5 270.1 70 290 70 C309.9 70 326 65.5 326 60"
-          className="diagram-stroke stroke-white/15 group-hover:stroke-[#c026d3]/45"
-          style={{ transitionDelay: '580ms' }}
-          strokeWidth="1.25"
-        />
-        <ellipse
-          pathLength={1}
-          cx="290"
-          cy="42"
-          rx="36"
-          ry="10"
-          className="diagram-stroke fill-[#12121f] stroke-white/20 group-hover:stroke-[#e879f9]/70"
-          style={{ transitionDelay: '380ms' }}
-          strokeWidth="1.25"
-        />
-      </g>
+      {/* Motors Node */}
+      <rect
+        pathLength={1}
+        x="252"
+        y="34"
+        width="74"
+        height="52"
+        rx="8"
+        className="diagram-stroke fill-[#0a0a12] stroke-white/15 group-hover:stroke-white/30"
+        style={{ transitionDelay: '380ms' }}
+        strokeWidth="1.25"
+      />
+      <circle pathLength={1} cx="289" cy="60" r="15" className="diagram-stroke fill-white/[0.04] stroke-white/35 group-hover:stroke-[#c026d3]/65" style={{ transitionDelay: '460ms' }} strokeWidth="1.25" />
+      <circle pathLength={1} cx="289" cy="60" r="4" className="diagram-stroke fill-[#12121f] stroke-white/35" style={{ transitionDelay: '580ms' }} strokeWidth="1.1" />
+      <line pathLength={1} x1="289" y1="45" x2="289" y2="56" className="diagram-stroke stroke-white/30" style={{ transitionDelay: '620ms' }} strokeWidth="1.25" strokeLinecap="round" />
+      <line pathLength={1} x1="276" y1="68" x2="285" y2="62" className="diagram-stroke stroke-white/30" style={{ transitionDelay: '680ms' }} strokeWidth="1.25" strokeLinecap="round" />
+      <line pathLength={1} x1="302" y1="68" x2="293" y2="62" className="diagram-stroke stroke-white/30" style={{ transitionDelay: '740ms' }} strokeWidth="1.25" strokeLinecap="round" />
     </svg>
   );
 }
