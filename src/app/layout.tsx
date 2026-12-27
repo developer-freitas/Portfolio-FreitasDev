@@ -1,56 +1,41 @@
-import type { Metadata, Viewport } from "next"; // Importe Viewport
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { Toaster } from "@/components/ui/toaster";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-// Configuração correta do Viewport
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#07070c",
 };
 
 export const metadata: Metadata = {
-  title: "FreitasDev — Engenharia de Software • Backend & IoT",
+  title: "Josué Freitas — Desenvolvedor Backend Júnior",
   description:
-    "Portfólio de Josué Freitas: APIs bancárias em Go com Clean Architecture, telemetria IoT com ESP32 e dashboards Next.js — de Manaus para produção.",
+    "Portfólio de Josué Freitas, Desenvolvedor Backend Júnior em Manaus, AM. API, banco de dados, transação e dado em tempo real.",
   keywords: [
     "portfólio",
-    "engenharia de software",
     "backend",
     "golang",
-    "IoT",
-    "ESP32",
-    "Next.js",
-    "Freitas",
-    "FreitasDev",
+    "PostgreSQL",
+    "Docker",
+    "APIs REST",
+    "Josué Freitas",
     "Manaus",
   ],
   icons: {
-    // Certifique-se que a imagem esteja em: public/FreitasTopLogo.png
-    icon: "/FreitasTopLogo.png?v=1", 
+    icon: "/FreitasTopLogo.png?v=1",
   },
   openGraph: {
-    title: "FreitasDev — Engenharia de Software • Backend & IoT",
+    title: "Josué Freitas — Desenvolvedor Backend Júnior",
     description:
-      "APIs bancárias em Go, telemetria IoT com ESP32 e dashboards Next.js — software resiliente, escalável e orientado a retorno real de negócio.",
+      "Eu construo a parte do sistema que não pode quebrar: API, banco de dados, transação e dado em tempo real.",
     type: "website",
     url: "https://portfolio-freitasdev.vercel.app",
   },
   twitter: {
     card: "summary_large_image",
-    title: "FreitasDev — Engenharia de Software • Backend & IoT",
+    title: "Josué Freitas — Desenvolvedor Backend Júnior",
     description:
-      "APIs bancárias em Go, telemetria IoT com ESP32 e dashboards Next.js — de Manaus para produção.",
+      "API, banco de dados, transação e dado em tempo real. Manaus, AM, remoto para todo o Brasil.",
   },
 };
 
@@ -60,39 +45,36 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html lang="pt-BR" className="scroll-smooth" suppressHydrationWarning>
       <head>
-        {/* O Next.js injetará o viewport e metadados aqui automaticamente */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('portfolio-theme');if(t==='light'){document.documentElement.classList.remove('dark')}else{document.documentElement.classList.add('dark')}}catch(e){document.documentElement.classList.add('dark')}})();(function(){try{var l=localStorage.getItem('portfolio-lang');document.documentElement.lang=(l==='en')?'en':'pt-BR'}catch(e){}})();`,
-          }}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
         />
-        {/* JSON-LD e fontes externas permanecem aqui */}
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@700&family=Antic&display=swap" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Person",
-              "name": "Josué Freitas",
-              "alternateName": "FreitasDev",
-              "url": "https://portfolio-freitasdev.vercel.app",
-              "jobTitle": "Software Engineer — Backend Architecture & IoT",
-              "description": "Construo software resiliente, escalável e orientado a retorno real de negócio — conectando hardware embarcado e tempo real a backends críticos de alta concorrência.",
-              "knowsLanguage": ["pt-BR", "en"],
-              "sameAs": [
-                "https://github.com/Joshua-likesjs",
-                "https://www.linkedin.com/in/josué-freitas-442a1a402/",
+              name: "Josué Freitas",
+              url: "https://portfolio-freitasdev.vercel.app",
+              jobTitle: "Desenvolvedor Backend Júnior",
+              description:
+                "Eu construo a parte do sistema que não pode quebrar: API, banco de dados, transação e dado em tempo real.",
+              knowsLanguage: ["pt-BR", "en"],
+              sameAs: [
+                "https://github.com/developer-freitas",
+                "https://www.linkedin.com/in/dev-freitas",
               ],
             }),
           }}
         />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}>
+      <body className="bg-[#07070c] text-[#f4f4f8] antialiased selection:bg-[#c026d3]/35 selection:text-white">
         {children}
-        <Toaster />
       </body>
     </html>
   );

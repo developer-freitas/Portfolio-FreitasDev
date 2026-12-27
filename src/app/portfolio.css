@@ -1,0 +1,194 @@
+
+@theme {
+  --color-bg: #07070c;
+  --color-surface: #0e0e16;
+  --color-surface-hover: #13131f;
+  --color-accent: #c026d3;
+  --color-accent-bright: #e879f9;
+  --color-ink: #f4f4f8;
+  --color-ink-muted: #a1a1b5;
+  --color-ink-subtle: #82829b;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #07070c;
+    color: #f4f4f8;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #07070c;
+    color: #f4f4f8;
+    overflow-x: clip;
+    letter-spacing: 0.01em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.diagram-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* 1. Aurora background blobs — animated via transform & opacity only */
+.aurora-blob {
+  will-change: transform, opacity;
+}
+
+/* 6. Static subtle film grain behind content (4% opacity) */
+.film-grain {
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* 2. Scroll reveal (once, 700ms ease-out, ~24px rise) */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition-property: opacity, transform;
+  transition-duration: 700ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item[data-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 3. Card cursor spotlight (mouse only via data-active + CSS vars) */
+.spotlight-surface {
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(232, 121, 249, 0.09),
+    rgba(192, 38, 211, 0.04) 40%,
+    transparent 72%
+  );
+  transition: opacity 220ms ease-out;
+}
+
+.spotlight-border {
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(232, 121, 249, 0.62),
+    rgba(192, 38, 211, 0.25) 45%,
+    transparent 75%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity 220ms ease-out;
+}
+
+/* 4. One-shot SVG stroke drawing (~1s) */
+.diagram-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition:
+    stroke-dashoffset 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+    stroke 200ms ease-out,
+    fill 200ms ease-out;
+}
+
+.diagram-fade {
+  opacity: 0;
+  transition: opacity 420ms ease-out;
+}
+
+.diagram-canvas[data-drawn='true'] .diagram-stroke {
+  stroke-dashoffset: 0;
+}
+
+.diagram-canvas[data-drawn='true'] .diagram-fade {
+  opacity: 1;
+}
+
+:root {
+  --section-tone: #140920;
+}
+
+/* 5. Magnetic hero button wrapper */
+.magnetic-wrap {
+  display: inline-flex;
+  will-change: transform;
+}
+
+/* 7. Vertical side section marker (reads bottom-to-top) */
+.vertical-svg-wrap {
+  transform: rotate(-90deg);
+  transform-origin: center center;
+}
+
+.side-label-fade {
+  transition: opacity 155ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  :root {
+    --section-tone: #07070c;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .diagram-stroke {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+
+  .diagram-fade {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .spotlight-surface,
+  .spotlight-border {
+    display: none !important;
+  }
+
+  .magnetic-wrap {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .side-label-fade {
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
