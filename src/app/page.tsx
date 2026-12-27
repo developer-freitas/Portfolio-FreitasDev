@@ -61,7 +61,7 @@ export default function Home() {
           <a href="https://github.com/developer-freitas" style={botao}>GitHub</a>
           <a href="https://linkedin.com/in/dev-freitas" style={botao}>LinkedIn</a>
           <a href="mailto:freitascontactdev@gmail.com" style={botao}>E-mail</a>
-          <a href="/curriculo" style={botao}>Baixar currículo</a>
+          <a href="/curriculo.pdf" style={botao}>Baixar currículo</a>
         </div>
 
         <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(170px,1fr))",
