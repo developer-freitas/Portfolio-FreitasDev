@@ -196,7 +196,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           stack: 'Python · CI/CD · Testes',
           description:
             'Aplicativo Windows publicado com dezenas de releases, lista fechada de segurança, RAM medida, atualização com permissão e testes automatizados.',
-          href: 'https://developer-freitas.github.io/Modo-Foco/',
+          href: 'https://github.com/developer-freitas/Modo-Foco',
           diagramLabel: 'Diagrama conceitual de lista fechada, medição de RAM e testes automatizados',
         },
       ],
@@ -362,7 +362,7 @@ export const CONTENT: Record<Locale, SiteContent> = {
           stack: 'Python · CI/CD · Tests',
           description:
             'Published Windows app with dozens of releases, closed security allowlist, measured RAM usage, permission-based updates and automated tests.',
-          href: 'https://developer-freitas.github.io/Modo-Foco/',
+          href: 'https://github.com/developer-freitas/Modo-Foco',
           diagramLabel: 'Conceptual diagram of closed allowlist, RAM metering and automated tests',
         },
       ],
